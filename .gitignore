@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+work/
+*.exe
+*.key
+*.pem
+*.pfx
+*.log
+*.mp4
+*.mov
+*.mkv
+*.jpg
+*.png
+evidence/
+local/

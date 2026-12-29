@@ -1,0 +1,3 @@
+@echo off
+cd /d "%~dp0"
+"%windir%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /out:Radio.exe /r:"%windir%\Microsoft.NET\Framework64\v4.0.30319\System.Runtime.WindowsRuntime.dll" /r:"%windir%\System32\WinMetadata\Windows.Devices.winmd" /r:"%windir%\System32\WinMetadata\Windows.Foundation.winmd" /r:"C:\Windows\Microsoft.NET\assembly\GAC_MSIL\System.Runtime\v4.0_4.0.0.0__b03f5f7f11d50a3a\System.Runtime.dll" /r:"C:\Windows\Microsoft.NET\assembly\GAC_MSIL\System.Runtime.InteropServices.WindowsRuntime\v4.0_4.0.0.0__b03f5f7f11d50a3a\System.Runtime.InteropServices.WindowsRuntime.dll" /r:"%windir%\System32\WinMetadata\Windows.Storage.winmd" Radio.cs Monitor.cs

@@ -1,0 +1,13 @@
+{
+  "name": "steren-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Laboratorio independiente de interoperabilidad y diagnóstico local de cámaras autorizadas",
+  "scripts": {
+    "test": "node --test outputs/pruebas.cjs outputs/config.test.cjs outputs/integridad.test.cjs",
+    "doctor": "node outputs/steren.cjs doctor",
+    "doctor:json": "node outputs/steren.cjs doctor --json",
+    "evidence:hash": "node outputs/integridad.cjs"
+  },
+  "engines": {"node": ">=20"}
+}
