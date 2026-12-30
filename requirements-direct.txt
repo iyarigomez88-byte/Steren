@@ -1,0 +1,2 @@
+# Optional direct-view adapter, Python 3.10+
+opencv-python>=4.8,<5

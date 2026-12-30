@@ -15,3 +15,6 @@ work/
 *.png
 evidence/
 local/
+.venv/
+__pycache__/
+*.pyc

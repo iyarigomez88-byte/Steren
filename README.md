@@ -4,7 +4,7 @@
 
 **Autor:** Iyari Cancino Gómez · BlackMamba  
 **Proyecto independiente, experimental y no afiliado a Steren.**  
-**Versión 0.2.0 — laboratorio local, no sistema de vigilancia listo para producción.**
+**Versión 0.3.0 — laboratorio local, no sistema de vigilancia listo para producción.**
 
 Una cámara Steren CCTV-235 motivó un experimento de interoperabilidad entre Android, Windows, iPadOS, Bluetooth LE, Wi-Fi, ONVIF y herramientas de video. De ahí nace un laboratorio reproducible y la propuesta **BlackMamba Sentinel**, una futura plataforma de seguridad modular, local y multiplataforma.
 
@@ -16,7 +16,7 @@ Una cámara Steren CCTV-235 motivó un experimento de interoperabilidad entre An
 | Descubrimiento ONVIF | Detectado |
 | Video directo por ONVIF/RTSP | No validado; autorización rechazada o ruta incorrecta |
 | Vista en laptop e iPad mediante puente ADB/FFmpeg | Confirmada por el usuario, temporal |
-| Pruebas automatizadas de lógica local | 54/54 en Node.js 24 (44 originales + 10 del lanzador) |
+| Pruebas automatizadas de lógica local | 54/54 en Node.js 24 + 16/16 en Python 3.12; 70 totales |
 
 El puente capturaba toda la pantalla del Redmi hasta 180 segundos, sin audio. La conexión local no estaba cifrada ni autenticada. No se distribuye un servidor de video operativo en esta versión.
 
@@ -79,7 +79,19 @@ npm run evidence:hash -- archivo-local.bin
 
 El digest sirve para comparar archivos byte a byte; por sí solo no demuestra autoría, fecha de captura ni cadena de custodia.
 
-## Control interactivo desde Windows (0.2.0)
+## Video directo sin celular desde el ASUS (0.3.0 experimental)
+
+Nuevo adaptador ONVIF/RTSP con Python y OpenCV. Activa ONVIF en los ajustes de la cámara y configura una contraseña propia. Conecta el ASUS a la misma red de la CCTV-235. No es necesario tener el Redmi conectado una vez completada la configuración.
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-direct.txt
+.\outputs\VerCamaraDirecta.cmd
+```
+
+Selecciona tu cámara, introduce las credenciales ONVIF de manera privada y elige un perfil de video. No se almacenan las credenciales ni se graba el video. Las pruebas del adaptador son simuladas: falta validar que la CCTV-235 entrega y decodifica video directo en el ASUS. Para diagnóstico, pasos detallados y limitaciones, consulta [Video directo](docs/VIDEO_DIRECTO.md). El control PTZ aún no está incluido.
+
+## Control interactivo desde Windows (0.2.0, puente USB alternativo)
 
 Usa el Redmi ya vinculado por USB/ADB como puente para manejar Steren Home con el mouse y teclado del ASUS. No requiere reiniciar la vinculación de la CCTV-235. Instala [scrcpy desde su distribución oficial](https://github.com/Genymobile/scrcpy), si todavía no lo tienes:
 
