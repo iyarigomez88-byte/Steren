@@ -4,7 +4,7 @@
 
 **Autor:** Iyari Cancino Gómez · BlackMamba  
 **Proyecto independiente, experimental y no afiliado a Steren.**  
-**Versión 0.1.0 — laboratorio local, no sistema de vigilancia listo para producción.**
+**Versión 0.2.0 — laboratorio local, no sistema de vigilancia listo para producción.**
 
 Una cámara Steren CCTV-235 motivó un experimento de interoperabilidad entre Android, Windows, iPadOS, Bluetooth LE, Wi-Fi, ONVIF y herramientas de video. De ahí nace un laboratorio reproducible y la propuesta **BlackMamba Sentinel**, una futura plataforma de seguridad modular, local y multiplataforma.
 
@@ -16,7 +16,7 @@ Una cámara Steren CCTV-235 motivó un experimento de interoperabilidad entre An
 | Descubrimiento ONVIF | Detectado |
 | Video directo por ONVIF/RTSP | No validado; autorización rechazada o ruta incorrecta |
 | Vista en laptop e iPad mediante puente ADB/FFmpeg | Confirmada por el usuario, temporal |
-| Pruebas automatizadas de lógica local | 44/44 en Node.js 24 |
+| Pruebas automatizadas de lógica local | 54/54 en Node.js 24 (44 originales + 10 del lanzador) |
 
 El puente capturaba toda la pantalla del Redmi hasta 180 segundos, sin audio. La conexión local no estaba cifrada ni autenticada. No se distribuye un servidor de video operativo en esta versión.
 
@@ -78,6 +78,24 @@ npm run evidence:hash -- archivo-local.bin
 ```
 
 El digest sirve para comparar archivos byte a byte; por sí solo no demuestra autoría, fecha de captura ni cadena de custodia.
+
+## Control interactivo desde Windows (0.2.0)
+
+Usa el Redmi ya vinculado por USB/ADB como puente para manejar Steren Home con el mouse y teclado del ASUS. No requiere reiniciar la vinculación de la CCTV-235. Instala [scrcpy desde su distribución oficial](https://github.com/Genymobile/scrcpy), si todavía no lo tienes:
+
+```powershell
+winget install --exact Genymobile.scrcpy
+```
+
+Abre otra terminal, conecta únicamente tu Redmi por USB, mantenlo desbloqueado, abre Steren Home y selecciona tu cámara. Desde la raíz del proyecto ejecuta:
+
+```powershell
+npm run camera:control
+```
+
+También puedes dar doble clic a `outputs/ControlCamara.cmd`. Consulta la [guía de control y diagnóstico](docs/CONTROL_WINDOWS.md) para modos de operación y limitaciones.
+
+El nuevo lanzador ha sido probado con procesos simulados; queda pendiente validar la sesión scrcpy en el ASUS real. No sustituye ONVIF/RTSP directo ni contiene reconocimiento facial. No abre un servidor LAN ni graba automáticamente.
 
 ## De laboratorio a producto: BlackMamba Sentinel
 
